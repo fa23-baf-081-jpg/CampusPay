@@ -12,18 +12,67 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    .main {background-color: #f7f9fc;}
-    .block-container {padding-top: 1.5rem; padding-bottom: 2rem;}
-    div[data-testid="stMetric"] {
-        background: white; padding: 16px; border-radius: 12px;
-        border: 1px solid #e8edf5;
+    :root {
+        --cp-navy: #101D3A;
+        --cp-navy-2: #182B4D;
+        --cp-card: #1E355B;
+        --cp-mint: #65D6A3;
+        --cp-mint-dark: #36B987;
+        --cp-ink: #EAF1FF;
+        --cp-muted: #AFC0DD;
     }
+    .stApp { background: #F3F6FB; }
+    [data-testid="stHeader"] { background: rgba(243,246,251,0.92); }
+    .block-container { padding-top: 1.6rem; padding-bottom: 2.5rem; max-width: 1380px; }
+    h1, h2, h3 { color: var(--cp-navy); letter-spacing: -0.025em; }
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #101D3A 0%, #182B4D 100%);
+    }
+    [data-testid="stSidebar"] * { color: #F4F7FF; }
+    [data-testid="stSidebar"] [data-testid="stMetric"] {
+        background: rgba(255,255,255,0.09);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 14px; padding: 14px;
+    }
+    [data-testid="stSidebar"] [data-testid="stMetricLabel"],
+    [data-testid="stSidebar"] [data-testid="stMetricValue"] { color: #FFFFFF; }
     .hero {
-        padding: 22px; border-radius: 16px; color: white;
-        background: linear-gradient(110deg, #102a43, #167d9a);
-        margin-bottom: 18px;
+        padding: 30px 32px; border-radius: 22px; color: white;
+        background: linear-gradient(115deg, #101D3A 0%, #1C3C66 68%, #245C69 100%);
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 14px 34px rgba(16,29,58,0.16);
+        margin-bottom: 22px;
     }
-    .small-note {color: #526477; font-size: 0.9rem;}
+    .hero h1 { color: #FFFFFF !important; font-size: 2.5rem; margin: 0 0 4px 0; }
+    .hero h3 { color: #65D6A3 !important; font-size: 1.18rem; margin: 0 0 12px 0; }
+    .hero p { color: #D5E1F5 !important; margin: 0; font-size: 1rem; }
+    div[data-testid="stMetric"] {
+        background: #FFFFFF; padding: 18px 18px; border-radius: 16px;
+        border: 1px solid #E3EAF4; box-shadow: 0 5px 18px rgba(16,29,58,0.055);
+    }
+    div[data-testid="stMetricLabel"] { color: #60718C; font-weight: 600; }
+    div[data-testid="stMetricValue"] { color: #101D3A; font-weight: 750; }
+    div.stButton > button, div.stFormSubmitButton > button {
+        background: #65D6A3; color: #10243B; border: 0; border-radius: 11px;
+        font-weight: 700; padding: 0.55rem 1rem;
+        transition: all 0.18s ease;
+    }
+    div.stButton > button:hover, div.stFormSubmitButton > button:hover {
+        background: #45C895; color: #10243B; border: 0;
+        box-shadow: 0 5px 14px rgba(54,185,135,0.22);
+    }
+    .stTextInput input, .stNumberInput input, .stSelectbox div[data-baseweb="select"] {
+        border-radius: 10px;
+    }
+    [data-testid="stDataFrame"], [data-testid="stTable"] {
+        border: 1px solid #E3EAF4; border-radius: 14px; overflow: hidden;
+    }
+    .small-note { color: #60718C; font-size: 0.9rem; }
+    hr { border-color: #E1E8F2; }
+    @media (max-width: 768px) {
+        .hero { padding: 22px; }
+        .hero h1 { font-size: 2rem; }
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -31,7 +80,7 @@ st.markdown("""
 <div class="hero">
   <h1>💳 CampusPay</h1>
   <h3>Pay Smart. Spend Better. Live Cashless.</h3>
-  <p>Smart digital payments and expense management for university communities.</p>
+  <p>Your campus wallet for simple payments, student transfers and smarter spending.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -77,7 +126,8 @@ def add_transaction(tx_type, description, category, amount, status="Completed"):
     )
 
 with st.sidebar:
-    st.header("CampusPay Menu")
+    st.header("💳 CampusPay")
+    st.caption("NAVY & MINT EDITION")
     st.write("**Demo student:** Saqib (Sample Account)")
     st.caption("University: COMSATS – Demo Campus")
     page = st.radio(
