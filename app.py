@@ -13,66 +13,39 @@ st.set_page_config(
 st.markdown("""
 <style>
     :root {
-        --cp-navy: #101D3A;
-        --cp-navy-2: #182B4D;
-        --cp-card: #1E355B;
-        --cp-mint: #65D6A3;
-        --cp-mint-dark: #36B987;
-        --cp-ink: #EAF1FF;
-        --cp-muted: #AFC0DD;
+        --cp-black: #0B0B0D;
+        --cp-panel: #171719;
+        --cp-panel-2: #202023;
+        --cp-gold: #D8B45A;
+        --cp-gold-bright: #F0CF78;
+        --cp-ink: #F7F3E8;
+        --cp-muted: #C5BEAD;
     }
-    .stApp { background: #F3F6FB; }
-    [data-testid="stHeader"] { background: rgba(243,246,251,0.92); }
+    .stApp { background: #0B0B0D; color: var(--cp-ink); }
+    [data-testid="stHeader"] { background: rgba(11,11,13,0.96); }
     .block-container { padding-top: 1.6rem; padding-bottom: 2.5rem; max-width: 1380px; }
-    h1, h2, h3 { color: var(--cp-navy); letter-spacing: -0.025em; }
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #101D3A 0%, #182B4D 100%);
-    }
-    [data-testid="stSidebar"] * { color: #F4F7FF; }
-    [data-testid="stSidebar"] [data-testid="stMetric"] {
-        background: rgba(255,255,255,0.09);
-        border: 1px solid rgba(255,255,255,0.15);
-        border-radius: 14px; padding: 14px;
-    }
-    [data-testid="stSidebar"] [data-testid="stMetricLabel"],
-    [data-testid="stSidebar"] [data-testid="stMetricValue"] { color: #FFFFFF; }
-    .hero {
-        padding: 30px 32px; border-radius: 22px; color: white;
-        background: linear-gradient(115deg, #101D3A 0%, #1C3C66 68%, #245C69 100%);
-        border: 1px solid rgba(255,255,255,0.12);
-        box-shadow: 0 14px 34px rgba(16,29,58,0.16);
-        margin-bottom: 22px;
-    }
+    h1, h2, h3, h4, h5, h6, p, label, [data-testid="stMarkdownContainer"] { color: var(--cp-ink); }
+    h1, h2, h3, h4 { letter-spacing: -0.02em; }
+    [data-testid="stSidebar"] { background: linear-gradient(180deg, #101012 0%, #1B1A17 100%); border-right: 1px solid rgba(216,180,90,0.24); }
+    [data-testid="stSidebar"] * { color: #F7F3E8; }
+    [data-testid="stSidebar"] [data-testid="stMetric"] { background: #24221D; border: 1px solid rgba(216,180,90,0.35); border-radius: 14px; padding: 14px; }
+    [data-testid="stSidebar"] [data-testid="stMetricLabel"], [data-testid="stSidebar"] [data-testid="stMetricValue"] { color: #F7F3E8; }
+    .hero { padding: 30px 32px; border-radius: 22px; color: white; background: linear-gradient(115deg, #101012 0%, #252117 70%, #3A2E16 100%); border: 1px solid rgba(216,180,90,0.42); box-shadow: 0 14px 34px rgba(0,0,0,0.35); margin-bottom: 22px; }
     .hero h1 { color: #FFFFFF !important; font-size: 2.5rem; margin: 0 0 4px 0; }
-    .hero h3 { color: #65D6A3 !important; font-size: 1.18rem; margin: 0 0 12px 0; }
-    .hero p { color: #D5E1F5 !important; margin: 0; font-size: 1rem; }
-    div[data-testid="stMetric"] {
-        background: #FFFFFF; padding: 18px 18px; border-radius: 16px;
-        border: 1px solid #E3EAF4; box-shadow: 0 5px 18px rgba(16,29,58,0.055);
-    }
-    div[data-testid="stMetricLabel"] { color: #60718C; font-weight: 600; }
-    div[data-testid="stMetricValue"] { color: #101D3A; font-weight: 750; }
-    div.stButton > button, div.stFormSubmitButton > button {
-        background: #65D6A3; color: #10243B; border: 0; border-radius: 11px;
-        font-weight: 700; padding: 0.55rem 1rem;
-        transition: all 0.18s ease;
-    }
-    div.stButton > button:hover, div.stFormSubmitButton > button:hover {
-        background: #45C895; color: #10243B; border: 0;
-        box-shadow: 0 5px 14px rgba(54,185,135,0.22);
-    }
-    .stTextInput input, .stNumberInput input, .stSelectbox div[data-baseweb="select"] {
-        border-radius: 10px;
-    }
-    [data-testid="stDataFrame"], [data-testid="stTable"] {
-        border: 1px solid #E3EAF4; border-radius: 14px; overflow: hidden;
-    }
-    .small-note { color: #60718C; font-size: 0.9rem; }
-    hr { border-color: #E1E8F2; }
-    @media (max-width: 768px) {
-        .hero { padding: 22px; }
-        .hero h1 { font-size: 2rem; }
-    }
+    .hero h3 { color: #F0CF78 !important; font-size: 1.18rem; margin: 0 0 12px 0; }
+    .hero p { color: #E5DFD0 !important; margin: 0; font-size: 1rem; }
+    div[data-testid="stMetric"] { background: #19191B; padding: 18px; border-radius: 16px; border: 1px solid rgba(216,180,90,0.28); box-shadow: 0 5px 18px rgba(0,0,0,0.22); }
+    div[data-testid="stMetricLabel"] { color: #D6CBAF; font-weight: 600; }
+    div[data-testid="stMetricValue"] { color: #F0CF78; font-weight: 750; }
+    div.stButton > button, div.stFormSubmitButton > button { background: #D8B45A; color: #15130F; border: 1px solid #D8B45A; border-radius: 11px; font-weight: 750; padding: 0.55rem 1rem; }
+    div.stButton > button:hover, div.stFormSubmitButton > button:hover { background: #F0CF78; color: #111111; border-color: #F0CF78; }
+    .stTextInput input, .stNumberInput input, .stSelectbox div[data-baseweb="select"], .stTextArea textarea { background: #202023; color: #F7F3E8; border-radius: 10px; border-color: #625331; }
+    [data-testid="stDataFrame"], [data-testid="stTable"] { border: 1px solid rgba(216,180,90,0.3); border-radius: 14px; overflow: hidden; }
+    [data-testid="stAlert"] { border-radius: 12px; }
+    .small-note { color: #C5BEAD; font-size: 0.9rem; }
+    hr { border-color: rgba(216,180,90,0.28); }
+    [data-testid="stRadio"] label, [data-testid="stSelectbox"] label, [data-testid="stNumberInput"] label, [data-testid="stTextInput"] label, [data-testid="stSlider"] label { color: #F0E9D9 !important; }
+    @media (max-width: 768px) { .hero { padding: 22px; } .hero h1 { font-size: 2rem; } }
 </style>
 """, unsafe_allow_html=True)
 
@@ -127,7 +100,7 @@ def add_transaction(tx_type, description, category, amount, status="Completed"):
 
 with st.sidebar:
     st.header("💳 CampusPay")
-    st.caption("NAVY & MINT EDITION")
+    st.caption("BLACK & GOLD EDITION")
     st.write("**Demo student:** Saqib (Sample Account)")
     st.caption("University: COMSATS – Demo Campus")
     page = st.radio(
